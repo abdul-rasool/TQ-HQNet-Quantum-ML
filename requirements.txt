@@ -1,0 +1,11 @@
+numpy
+pandas
+scikit-learn
+scipy
+requests
+pyarrow
+matplotlib
+seaborn
+qiskit
+qiskit-machine-learning
+datasets
