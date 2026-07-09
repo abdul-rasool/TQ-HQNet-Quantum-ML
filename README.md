@@ -1,6 +1,6 @@
 # TQ-HQNet Complete Code
 
-This folder contains the runnable code and final result assets for:
+This folder contains the runnable code for:
 
 **TQ-HQNet: A Trainability-Aware and Qubit-Efficient Hybrid Quantum Neural Network for Cross-Domain Learning on Heterogeneous Data**
 
@@ -15,21 +15,17 @@ The final benchmark covers four domains:
 - `AAPLDirection`: financial direction prediction from stock indicators
 - `ArxivAIvsNE`: scientific-document classification using a binary subset of arXiv papers (`cs.AI` vs `cs.NE`)
 
-## Folder Structure
 
-- `src/`: all source code for data loading, preprocessing, model training, search, ablations, and figure generation
-- `results/`: saved metrics, selected configurations, and paper-ready result figures
-- `requirements.txt`: Python dependencies for reproducing the project
 
 ## Main Source Files
 
-- `src/data_release.py`: public-dataset loading and preprocessing
-- `src/model_runtime.py`: final trainability-aware hybrid quantum model and fusion pipeline
-- `src/run_curated_benchmark.py`: final cross-domain benchmark used for the paper
-- `src/run_ablation.py`: architectural ablation study
-- `src/run_search_analysis.py`: trainability-efficiency search analysis
-- `src/run_sensitivity.py`: sensitivity analysis over top-`k` experts and expert restarts
-- `src/make_paper_figures.py`: generation of paper figures
+- `code/data_release.py`: public-dataset loading and preprocessing
+- `code/model_runtime.py`: final trainability-aware hybrid quantum model and fusion pipeline
+- `code/run_curated_benchmark.py`: final cross-domain benchmark used for the paper
+- `code/run_ablation.py`: architectural ablation study
+- `code/run_search_analysis.py`: trainability-efficiency search analysis
+- `code/run_sensitivity.py`: sensitivity analysis over top-`k` experts and expert restarts
+- `code/make_paper_figures.py`: generation of paper figures
 
 ## Environment Setup
 
@@ -54,8 +50,8 @@ python -m src.run_curated_benchmark
 
 This generates:
 
-- `results/curated_metrics.csv`
-- `results/curated_configs.json`
+- `curated_metrics.csv`
+- `curated_configs.json`
 
 ### 2. Ablation study
 
@@ -65,8 +61,8 @@ python -m src.run_ablation
 
 This generates:
 
-- `results/ablation_metrics.csv`
-- `results/ablation_meta.json`
+- `ablation_metrics.csv`
+- `ablation_meta.json`
 
 ### 3. Trainability search analysis
 
@@ -76,7 +72,7 @@ python -m src.run_search_analysis
 
 This generates:
 
-- `results/search_analysis.csv`
+- `search_analysis.csv`
 
 ### 4. Sensitivity analysis
 
@@ -86,7 +82,7 @@ python -m src.run_sensitivity
 
 This generates:
 
-- `results/sensitivity_metrics.csv`
+- `sensitivity_metrics.csv`
 
 ### 5. Paper figures
 
@@ -94,34 +90,7 @@ This generates:
 python -m src.make_paper_figures
 ```
 
-## Core Experimental Design
 
-- Data split: stratified `70/15/15` for train/validation/test
-- Random seed: `7`
-- Metrics: Accuracy, Balanced Accuracy, F1-score, and AUC
-- Classical baselines: `LogReg`, `RBF-SVM`, `MLP`
-- Quantum baseline: `Fixed-HQNet`
-- Proposed model: `TQ-HQNet-Fusion`
-
-### TQ-HQNet key ideas
-
-- adaptive classical compression to a qubit-compatible latent space
-- trainability-aware search over shallow variational circuits
-- ranking using validation quality, loss-drop behavior, and stability
-- top-`k` compact quantum experts fused by a lightweight logistic head
-
-## Included Final Results
-
-This package already includes the key outputs used in the paper:
-
-- `results/best_verified_metrics.csv`
-- `results/ablation_metrics.csv`
-- `results/search_analysis.csv`
-- `results/sensitivity_metrics.csv`
-- `results/figures/figure_main_benchmark.(png|pdf)`
-- `results/figures/figure_ablation.(png|pdf)`
-- `results/figures/trainability_sensitivity_(a).pdf`
-- `results/figures/trainability_sensitivity_(b).pdf`
 
 ## Public Dataset Links
 
@@ -136,12 +105,7 @@ This package already includes the key outputs used in the paper:
 - `ArxivAIvsNE` is built automatically from the public `ccdv/arxiv-classification` dataset by keeping only labels `cs.AI` and `cs.NE`.
 - Downloaded files are cached under `data_cache/` when the scripts are run.
 
-## Reproducibility Notes
 
-- Quantum training on simulators can show small run-to-run variation depending on environment and package versions.
-- The included `results/` folder contains the finalized outputs used in the current paper draft.
-- If exact numbers shift slightly after rerunning, use the included saved results as the reference paper assets.
+## Citation
 
-## Suggested GitHub Upload
-
-If you want a clean GitHub repository, upload this `Complete_code` folder as the main project directory. It already contains the runnable code, dependency list, final result files, and dataset links.
+A related paper has been submitted to an International IEEE conference. 
