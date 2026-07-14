@@ -101,6 +101,8 @@ python -m src.make_paper_figures
 
 ## Notes on Data Access
 
+- `Splice-junction Gene Sequences`, dataset is later used instead of arXiv classification dataset. This repo needs to be updated later with new results of `Splice-junction Gene Sequences` [UCI Machine Learning Repository, Available: https://doi.org/10.24432/C5M888]
+
 - `Parkinsons`, `PhishingWebsites`, and `AAPLDirection` are downloaded automatically if missing.
 - `ArxivAIvsNE` is built automatically from the public `ccdv/arxiv-classification` dataset by keeping only labels `cs.AI` and `cs.NE`.
 - Downloaded files are cached under `data_cache/` when the scripts are run.
